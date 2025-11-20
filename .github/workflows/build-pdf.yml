@@ -1,0 +1,44 @@
+name: Build PDF
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:  # Allows manual triggering
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+      
+    - name: Install TeX Live
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y texlive-latex-base texlive-latex-extra texlive-fonts-recommended
+        sudo apt-get install -y texlive-bibtex-extra biber
+        
+    - name: Build PDF
+      run: |
+        cd ${{ github.workspace }}
+        make clean
+        make pdf
+        
+    - name: Check if PDF was created
+      run: |
+        if [ ! -f main.pdf ]; then
+          echo "Error: PDF was not generated!"
+          exit 1
+        fi
+        echo "PDF successfully generated: $(ls -lh main.pdf)"
+        
+    - name: Upload PDF artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: report-pdf
+        path: main.pdf
+        retention-days: 30
+        

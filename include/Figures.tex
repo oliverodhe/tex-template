@@ -1,0 +1,31 @@
+\section{Figures}
+
+\subsection{Single Figure}
+
+\begin{figure}[H]
+    \centering
+    \label{fig:example}
+    \includegraphics[width=0.7\textwidth]{figures/example1.png}
+    \caption{Japan vs OECD Carbon Tax}
+\end{figure}
+
+\subsection{Multiple Figures}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/example2.png}
+        \caption{Modern}
+        \label{fig:example_figure_1}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/example3.png}
+        \caption{Traditional}
+        \label{fig:example_figure_2}
+    \end{subfigure}
+    \caption{Modern vs Traditional}
+    \label{fig:example_figures}
+\end{figure}

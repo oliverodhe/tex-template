@@ -1,0 +1,121 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper, margin=1in]{geometry}
+\usepackage{mathptmx}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{setspace}
+\usepackage{natbib}
+% \usepackage{threeparttable}  % Uncomment if needed for table notes
+\usepackage{tabularx}
+\usepackage{subcaption}
+\usepackage{xcolor}
+% \usepackage{libertinus}        % Uncomment if libertinus font is installed
+\usepackage{hyperref}  % Should be loaded last
+\linespread{1.1}               % optional: slightly more spacing
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{0pt}
+% \hypersetup{
+%     colorlinks=true,
+%     linkcolor=black,
+%     filecolor=magenta,      
+%     urlcolor=cyan,
+%     pdfpagemode=FullScreen,
+% }
+
+\onehalfspacing
+
+% Optional university logo (uncomment and specify path if you have a logo)
+% Place your logo file in the figures/ directory and uncomment the line below
+\newcommand{\universitylogo}{%
+  \includegraphics[height=2.4cm]{figures/logo.png}%
+}
+
+% Optional course information (uncomment and fill in if this is for a course)
+\newcommand{\courseinfo}{%
+  % Uncomment the lines below and fill in your course information:
+  \normalsize \textit{Course:} [Course Name] ([Course Code])\\[0.1cm]
+  \normalsize \textit{Instructor:} [Instructor Name]\\[0.1cm]
+  \normalsize \textit{Semester:} [Fall/Spring/Summer] [Year]%
+}
+
+% Custom title page formatting
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \newpage
+  \null
+  \vskip 1em%
+  % Header: Logo left, Course info right (aligned to title width)
+  \noindent
+  \begin{minipage}[c]{0.5\textwidth}
+    \universitylogo
+  \end{minipage}%
+  \hfill
+  \begin{minipage}[c]{0.5\textwidth}
+    \raggedleft
+    \courseinfo
+  \end{minipage}
+  \vskip 1.5em%
+  \begin{center}%
+  \let \footnote \thanks
+    \@title
+    \vskip 1.2em%
+    \@author
+    \vskip 0.8em%
+    \@date
+  \end{center}%
+  \par
+  \vskip 1em}
+\makeatother
+
+\title{%
+  \rule{\textwidth}{1.5pt}\\[0.4cm]
+  \LARGE \textbf{Title of Your Report}\\[0.4cm]
+  \rule{\textwidth}{1.5pt}
+}
+
+\author{%
+  \large \textbf{Firstname Lastname}\\[0.2cm]
+  \normalsize Department Name\\[0.1cm]
+  \normalsize School Name\\[0.1cm]
+  \normalsize University Name
+}
+
+\date{%
+  \normalsize \today
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+    Abstract text... Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+\end{abstract}
+
+
+\thispagestyle{empty} 
+\newpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% Add files in include and change according to your document
+% E.g., 
+% \include{include/Introduction}
+% \include{include/Background}
+% \include{include/Methodology}
+% \include{include/Results}
+% \include{include/Discussion}
+% \include{include/Conclusion}
+% \include{include/References}
+
+\include{include/Tables}
+\include{include/Figures}
+\include{include/References}
+
+\bibliographystyle{apalike}
+\bibliography{references}
+
+\end{document}

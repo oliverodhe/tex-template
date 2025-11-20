@@ -1,0 +1,47 @@
+# LaTeX auxiliary files
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.bbl
+*.blg
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.nav
+*.snm
+*.vrb
+*.run.xml
+*.bcf
+
+# Editor and OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+*~
+*.swp
+*.swo
+*.bak
+*.tmp
+
+# LaTeX editor files
+*.sublime-project
+*.sublime-workspace
+.texpadtmp
+
+# VSCode
+.vscode/
+*.code-workspace
+
+# TeXstudio
+*.txss
+
+# Overleaf
+.overleaf/
+
